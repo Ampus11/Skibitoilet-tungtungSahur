@@ -19,8 +19,9 @@ Repo ini berisi **rencana pembangunan (plan), dokumen spesifikasi, dan catatan p
 
 - **Tahap 1–3**: selesai (arsitektur, struktur bangunan, interior & `IllusionProps`).
 - **Revisi selesai & tercatat di `MEMORY.md`**: Pos Satpam, Parkiran, Dapur Bersama (real-mesh Creator Store), dan 8 Kamar Mandi (catatan BathRev ada di `MEMORY.md`, namun **hilang dari Place1.rbxl** saat Studio dimuat ulang 31 Des — perlu dibangun ulang).
-- **Revisi Dapur Bersama**: selesai di revisi ini (233 part `DapurRev`, 5 lampu `KitchenGlow*`; tersimpan di memori Studio — user perlu Ctrl+S).
-- **Tahap 4–6** (lighting/audio, sistem multiplayer & story, uji akhir): belum dimulai.
+- **Revisi Dapur Bersama**: selesai di revisi ini (233 part `DapurRev`, 5 lampu `KitchenGlow*`; tersimpan di memori Studio - user perlu Ctrl+S).
+- **Revisi Parkiran 2**: selesai - kanopi diperluas ke seluruh 7 bay (258 part `Kanopi`, 4 lampu) dan motor lama diganti 4 kendaraan resmi buatan Roblox (Pickup, Sports Car x2, Van) sebagai pajangan statis (anchored, tanpa seat/script/prompt); 3 bay tersisa untuk motor; `ParkirRev` 534 part; papan "AREA PARKIR KENDARAAN" (tersimpan di memori Studio - user perlu Ctrl+S).
+- **Tahap 4-6** (lighting/audio, sistem multiplayer & story, uji akhir): belum dimulai.
 
 ## Tooling
 
