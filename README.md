@@ -1,0 +1,28 @@
+# KOS PUTRA MELATI — Game Horor Kos Multiplayer (Roblox)
+
+Repo ini berisi **rencana pembangunan (plan), dokumen spesifikasi, dan catatan progres** untuk game horor kos Indonesia "KOS PUTRA MELATI" (Roblox, 1–6 pemain) yang dibangun di `C:\Users\rizky\KOSAN3B`.
+
+## Isi Repo
+
+| File / Folder | Keterangan |
+|---|---|
+| [`PLAN.md`](PLAN.md) | Roadmap 6 tahap pengerjaan (1 tahap per giliran) |
+| [`AGENTS.md`](AGENTS.md) | Aturan operasional developer/agent |
+| [`docs/architecture.md`](docs/architecture.md) | Standar ukuran & arsitektur bangunan |
+| [`docs/workspace-layout.md`](docs/workspace-layout.md) | Struktur folder & daftar ruangan |
+| [`docs/visual-atmosphere.md`](docs/visual-atmosphere.md) | Palet visual, furnitur, lighting & audio |
+| [`docs/gameplay-integration.md`](docs/gameplay-integration.md) | Interaksi, multiplayer & verifikasi |
+| [`docs/story.md`](docs/story.md) | Alur cerita, fase ilusi 2 menit & ending |
+| [`MEMORY.md`](MEMORY.md) | Log progres & hasil verifikasi tiap revisi |
+
+## Status Progres
+
+- **Tahap 1–3**: selesai (arsitektur, struktur bangunan, interior & `IllusionProps`).
+- **Revisi selesai & tercatat di `MEMORY.md`**: Pos Satpam, Parkiran, dan 8 Kamar Mandi.
+- **Revisi Dapur Bersama**: masih dalam pengerjaan (belum tercatat di `MEMORY.md`).
+- **Tahap 4–6** (lighting/audio, sistem multiplayer & story, uji akhir): belum dimulai.
+
+## Tooling
+
+- **Rojo 7.8.1** terpasang di mesin build (`%LOCALAPPDATA%\Programs\Rojo\rojo.exe`) beserta plugin Studio (`RojoManagedPlugin.rbxm` di folder Plugins Roblox Studio).
+- File place Roblox (`*.rbxl`) dan backup biner tidak di-commit ke repo ini; repo difokuskan untuk plan & dokumentasi.

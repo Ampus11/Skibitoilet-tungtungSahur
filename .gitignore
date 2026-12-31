@@ -1,0 +1,13 @@
+# Roblox place & binary backups
+*.rbxl
+*.rbxlx
+*.rbxm
+backup_*
+
+# Local tools / dependencies
+tools/
+node_modules/
+
+# OS junk
+Thumbs.db
+.DS_Store
