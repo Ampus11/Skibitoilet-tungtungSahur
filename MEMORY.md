@@ -1,7 +1,8 @@
 # MEMORY.md — KOSAN 3B (versi ringkas)
 
 ## Identitas & Status
-- **Game:** KOSAN 3B — psychological/survival horror kos Indonesia, 1–6 pemain.
+- **Game:** KOSAN 3B - psychological/survival horror kos Indonesia, 1-6 pemain.
+- **Nama kos (in-game):** **Kos Skibidav** (diganti dari "KOS PUTRA MELATI" pada 1 Jan 2027).
 - **Tools:** Roblox Studio MCP + Blender 5.3.1 MCP.
 - **Progres:** Tahap 1–3 selesai; **Tahap 4 (lighting/audio), 5 (multiplayer/AI/story), 6 (uji akhir) belum dimulai**.
 - **Place:** `Place1` di Studio. **Selalu minta user Ctrl+S** — banyak revisi hanya ada di memori Studio. Jangan pakai `save_place`.
@@ -80,3 +81,21 @@
 - **Laundry:** sisa opsi polish (bukan blocker): whiteboard antrian dihapus user, bisa ditanya bila mau dipasang lagi di lokasi lain; panel/twin-tub sudah bersih.
 - **Tahap 3 selesai & terverifikasi:** furnitur, clue Hari 1–5 (Dapur meja makan, Gudang, Jemuran, Kamar 2C, meja Raka), PosSatpam, Parkiran, DapurRev, Laundry.
 - **File project:** `MEMORY.md`, `PLAN.md`, `docs/architecture.md`, `docs/visual-atmosphere.md`, `docs/workspace-layout.md`, `docs/gameplay-integration.md`; `studio-snapshot/` belum mencerminkan revisi terbaru.
+
+## Revisi Nama Kos: KOS PUTRA MELATI -> KOS SKIBIDAV (1 Jan 2027, memori Studio belum disimpan)
+
+- **Permintaan user:** "ganti nama kosnya jadi kos skibidav". (Permintaan sebelumnya - NPC aktivitas di luar kamar + saling ngobrol antar NPC - **belum dikerjakan**; baru sebatas inspeksi.)
+- **Instance MCP aktif:** `instance:r8q-s0j` (place 87340930045435 "Testing", peer edit); `instance:hb4-vhm` sudah tidak terhubung. Semua perubahan hanya di memori Studio - **user perlu Ctrl+S**.
+- **Teks diganti (16 TextLabel; semua `TextScaled=true` sehingga panjang teks baru aman):**
+  - `Workspace.KosanExterior.Papan.Papan_Parkir.Board.SignGui`: "KOS SKIBIDAV  -   PARKIR RAPIH  WOI".
+  - `Workspace.Floor1.DapurRev.Sign_Plaque.PlaqueGui.Subtitle`: "KOS SKIBIDAV".
+  - `Workspace.IllusionProps.NPC.NPC_Satpam.Head.NPCNameTag.RoleLabel`: "Satpam Kos Skibidav".
+  - `Workspace.PosSatpam.Struktur.Pos_North_Plaque.SignGui.Line2`: "KOS SKIBIDAV".
+  - `Workspace.PosSatpam.Pos_PapanNama.Backing.SignGui` dan `SignGuiBack` (masing-masing 2 label): "KOS SKIBIDAV" + "RUMAH KOST SKIBIDAV  -  AMAN & NYAMAN".
+  - `Workspace.PosSatpam.Pos_PapanAturan.Board.SignGui`: "ATURAN KOS SKIBIDAV".
+  - `Workspace.Floor3.TempatLaundry3.PapanNama.*`: "KOS SKIBIDAV  -  LANTAI 3  -  KHUSUS PENGHUNI" (PapanUtama), "KOS SKIBIDAV  -  LANTAI 3" (PapanAturan), "KOS SKIBIDAV - LANTAI 3" (PapanAreaCuci).
+  - `ServerStorage.AssetCatalog.Papan_Nama.Backing.SignGui` (2 label), `AssetCatalog.Papan_Aturan.Board.SignGui`, `AssetCatalog.Papan_Parkir.Board.SignGui`: teks katalog ikut diganti agar clone berikutnya konsisten.
+- **Config.Source:** `NPC_Satpam.Role` "Satpam Kos Putra Melati" -> "Satpam Kos Skibidav"; ditambah `Config.Game.KosName = "Kos Skibidav"`; `Config.Source` 31375 -> 31399 char. `KosanMpServer` (12.723) & `KosanMpClient` (36.686) tidak diubah (role dibaca dari Config).
+- **Verifikasi edit mode:** sisa teks "Melati"/"Kost Putra"/"Kos Putra" di seluruh TextLabel = **0**; sisa di script = **0**; workspace BaseParts 8322, unanchored **0**; `AINodes=107`, `N_Dapur_D` (24.00,3.60,1.50); `PosSatpam=507`, `ParkirRev=534`, `Parkir_Bin=5`, `DapurRev=233`; `Stairs_F1F2/F2F3` 195/195; `Model=10`; NPC 9; kamera `Custom` FOV 70.
+- **Verifikasi playtest (server + client-1):** Config termuat (`KosName=Kos Skibidav`, `NPC_Satpam.Role=Satpam Kos Skibidav`); nametag runtime `NPC_Satpam.Head.NPCNameTag.RoleLabel = "Satpam Kos Skibidav"` dan `ActivityLabel` tetap jalan ("Lagi: ngawasi halaman"); 0 entri log `KosanMp`/`error`; screenshot papan parkir menampilkan "AREA PARKIR KENDARAAN / KOS SKIBIDAV - PARKIR RAPIH WOI".
+- **Sisa:** Revisi **BathRev masih belum dibangun ulang**; revisi "NPC aktivitas di luar kamar + ngobrol antar NPC" belum dikerjakan; menunggu "lanjut".

@@ -1,6 +1,6 @@
-# KOS PUTRA MELATI — Game Horor Kos Multiplayer (Roblox)
+# KOS SKIBIDAV - Game Horor Kos Multiplayer (Roblox)
 
-Repo ini berisi **rencana pembangunan (plan), dokumen spesifikasi, dan catatan progres** untuk game horor kos Indonesia "KOS PUTRA MELATI" (Roblox, 1–6 pemain) yang dibangun di `C:\Users\rizky\KOSAN3B`.
+Repo ini berisi **rencana pembangunan (plan), dokumen spesifikasi, dan catatan progres** untuk game horor kos Indonesia "KOS SKIBIDAV" (Roblox, 1-6 pemain; sebelumnya bernama "KOS PUTRA MELATI") yang dibangun di `C:\Users\rizky\KOSAN3B`.
 
 ## Isi Repo
 
@@ -23,6 +23,7 @@ Repo ini berisi **rencana pembangunan (plan), dokumen spesifikasi, dan catatan p
 - **Revisi Parkiran 2**: selesai - kanopi diperluas ke seluruh 7 bay (258 part `Kanopi`, 4 lampu) dan motor lama diganti 4 kendaraan resmi buatan Roblox (Pickup, Sports Car x2, Van) sebagai pajangan statis (anchored, tanpa seat/script/prompt); 3 bay tersisa untuk motor; `ParkirRev` 534 part; papan "AREA PARKIR KENDARAAN" (tersimpan di memori Studio - user perlu Ctrl+S).
 - **Revisi NPC & Dialog**: selesai - 9 NPC beridentitas (mussid, ujan, hilderan, hosshim, jupit, gaxra, delulu, Raka, Satpam Makoto) dengan rig R6/R15, nametag 230x62 (nama, peran, label aktivitas), prompt "Ngobrol dengan" + dialog bercabang/emote; `NPC_2D` dihapus; `NPC_2C`/`NPC_3A`/`NPC_3B` baru; `NPC_Satpam` Makoto R15 + Seragam 21 part; KTM Raka thumbnail diperbarui.
 - **Revisi Props Kamar & Aktivitas NPC**: selesai - 31 model props unik (144 part) tersebar di kamar 1A, 1B, 1C, 2A, 2B, 2C, 3A, 3B; tiap NPC punya jadwal aktivitas sendiri (`write/type/read/phone/eat/think` + patroli Satpam) yang dianimasikan client-side dan tampil di `ActivityLabel`; pintu `PosSatpam` diperbaiki sehingga daun, 10 panel, dan 4 knob/plat berputar bersama.
+- **Revisi Nama Kos - Kos Skibidav**: selesai - seluruh teks "KOS PUTRA MELATI"/"RUMAH KOST PUTRA" di 16 label papan & nametag (Workspace + ServerStorage.AssetCatalog), role Satpam Makoto, dan `Config.Game.KosName` diganti menjadi "Kos Skibidav"; 0 sisa teks lama (tersimpan di memori Studio - user perlu Ctrl+S).
 - **Perbaikan regresi**: `Parkir_Bin` (5 part) dan stopper bay 4/6/7 (15 part) dipulihkan (`ParkirRev` 534), lampu gantung `PendantLampu` (9 part + `KitchenGlow_Pendant`) dipulihkan (`DapurRev` 233, 5 lampu), 3 MeshPart sampah `Soap spesial` dihapus; global unanchored 0, stray Lua/Sound/VehicleSeat 0.
 - **Tahap 4-6** (lighting/audio, sistem multiplayer & story, uji akhir): belum dimulai.
 
