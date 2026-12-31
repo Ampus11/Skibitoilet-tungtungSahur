@@ -18,8 +18,8 @@ Repo ini berisi **rencana pembangunan (plan), dokumen spesifikasi, dan catatan p
 ## Status Progres
 
 - **Tahap 1–3**: selesai (arsitektur, struktur bangunan, interior & `IllusionProps`).
-- **Revisi selesai & tercatat di `MEMORY.md`**: Pos Satpam, Parkiran, dan 8 Kamar Mandi.
-- **Revisi Dapur Bersama**: masih dalam pengerjaan (belum tercatat di `MEMORY.md`).
+- **Revisi selesai & tercatat di `MEMORY.md`**: Pos Satpam, Parkiran, Dapur Bersama (real-mesh Creator Store), dan 8 Kamar Mandi (catatan BathRev ada di `MEMORY.md`, namun **hilang dari Place1.rbxl** saat Studio dimuat ulang 31 Des — perlu dibangun ulang).
+- **Revisi Dapur Bersama**: selesai di revisi ini (233 part `DapurRev`, 5 lampu `KitchenGlow*`; tersimpan di memori Studio — user perlu Ctrl+S).
 - **Tahap 4–6** (lighting/audio, sistem multiplayer & story, uji akhir): belum dimulai.
 
 ## Tooling
