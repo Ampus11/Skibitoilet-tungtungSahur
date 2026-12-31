@@ -5,6 +5,10 @@
 *.rbxm
 backup_*
 
+# Snapshot Studio sengaja di-commit (termasuk .rbxm)
+!studio-snapshot/**
+!studio-snapshot/**/*.rbxm
+
 # Local tools / dependencies
 tools/
 node_modules/

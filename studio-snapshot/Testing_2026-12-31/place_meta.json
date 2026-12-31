@@ -1,0 +1,153 @@
+{
+  "exported_at": "2026-12-31T13:37:52.620Z",
+  "place_info": {
+    "placeName": "Testing",
+    "dataModelName": "Testing",
+    "gameId": 10797931596,
+    "jobId": "90a26d93-0d6b-40ef-abc4-6935c7857480",
+    "placeId": 87340930045435,
+    "workspace": {
+      "name": "Workspace",
+      "className": "Workspace"
+    }
+  },
+  "properties": {
+    "Players": {
+      "RespawnTime": 3,
+      "MaxPlayers": 60,
+      "CharacterAutoLoads": true
+    },
+    "StarterPlayer": {
+      "CharacterJumpHeight": 7.199999809265137,
+      "CharacterJumpPower": 50,
+      "EnableMouseLockOption": true,
+      "AutoJumpEnabled": true,
+      "LoadCharacterAppearance": true,
+      "CharacterWalkSpeed": 16,
+      "CharacterUseJumpPower": false
+    },
+    "Workspace": {
+      "FallenPartsDestroyHeight": -500,
+      "Gravity": 196.1999969482422
+    },
+    "Lighting": {
+      "ExposureCompensation": 0,
+      "ColorShift_Bottom": null,
+      "FogColor": null,
+      "FogEnd": 100000,
+      "ColorShift_Top": null,
+      "FogStart": 0,
+      "EnvironmentDiffuseScale": 1,
+      "EnvironmentSpecularScale": 1,
+      "ClockTime": 14.5,
+      "TimeOfDay": "14:30:00",
+      "Ambient": null,
+      "OutdoorAmbient": null,
+      "GlobalShadows": true,
+      "Brightness": 3,
+      "ShadowSoftness": 0.20000000298023224,
+      "GeographicLatitude": 0
+    },
+    "SoundService": {
+      "RespectFilteringEnabled": true,
+      "AmbientReverb": null
+    },
+    "Counts": [
+      {
+        "descendants": 11791,
+        "name": "Workspace",
+        "cls": "Workspace"
+      },
+      {
+        "descendants": 1,
+        "name": "GuiService",
+        "cls": "GuiService"
+      },
+      {
+        "descendants": 1192,
+        "name": "Stats",
+        "cls": "Stats"
+      },
+      {
+        "descendants": 5,
+        "name": "Players",
+        "cls": "Players"
+      },
+      {
+        "descendants": 8,
+        "name": "TextChatService",
+        "cls": "TextChatService"
+      },
+      {
+        "descendants": 3,
+        "name": "StarterPlayer",
+        "cls": "StarterPlayer"
+      },
+      {
+        "descendants": 164,
+        "name": "CoreGui",
+        "cls": "CoreGui"
+      },
+      {
+        "descendants": 1,
+        "name": "InsertService",
+        "cls": "InsertService"
+      },
+      {
+        "descendants": 6,
+        "name": "ReplicatedStorage",
+        "cls": "ReplicatedStorage"
+      },
+      {
+        "descendants": 1,
+        "name": "ServerScriptService",
+        "cls": "ServerScriptService"
+      },
+      {
+        "descendants": 2517,
+        "name": "ServerStorage",
+        "cls": "ServerStorage"
+      },
+      {
+        "descendants": 1,
+        "name": "NetworkClient",
+        "cls": "NetworkClient"
+      },
+      {
+        "descendants": 80,
+        "name": "PluginGuiService",
+        "cls": "PluginGuiService"
+      },
+      {
+        "descendants": 3,
+        "name": "ScriptEditorService",
+        "cls": "ScriptEditorService"
+      },
+      {
+        "descendants": 5,
+        "name": "Lighting",
+        "cls": "Lighting"
+      },
+      {
+        "descendants": 1,
+        "name": "ControllerService",
+        "cls": "ControllerService"
+      },
+      {
+        "descendants": 244,
+        "name": "MemStorageService",
+        "cls": "MemStorageService"
+      },
+      {
+        "descendants": 570,
+        "name": "StylingService",
+        "cls": "StylingService"
+      },
+      {
+        "descendants": 34,
+        "name": "VisualizationModeService",
+        "cls": "VisualizationModeService"
+      }
+    ]
+  }
+}

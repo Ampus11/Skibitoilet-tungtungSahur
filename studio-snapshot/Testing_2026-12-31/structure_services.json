@@ -1,0 +1,63 @@
+{
+  "note": "Use path parameter to explore specific locations (e.g., 'game.ServerScriptService')",
+  "type": "service_overview",
+  "timestamp": 1798749472.2924793,
+  "services": [
+    {
+      "path": "game.Workspace",
+      "name": "Workspace",
+      "className": "Workspace",
+      "hasChildren": true,
+      "childCount": 17
+    },
+    {
+      "path": "game.ServerScriptService",
+      "name": "ServerScriptService",
+      "className": "ServerScriptService",
+      "hasChildren": true,
+      "childCount": 1
+    },
+    {
+      "path": "game.ServerStorage",
+      "name": "ServerStorage",
+      "className": "ServerStorage",
+      "hasChildren": true,
+      "childCount": 3
+    },
+    {
+      "path": "game.ReplicatedStorage",
+      "name": "ReplicatedStorage",
+      "className": "ReplicatedStorage",
+      "hasChildren": true,
+      "childCount": 2
+    },
+    {
+      "path": "game.StarterGui",
+      "name": "StarterGui",
+      "className": "StarterGui",
+      "hasChildren": false,
+      "childCount": 0
+    },
+    {
+      "path": "game.StarterPack",
+      "name": "StarterPack",
+      "className": "StarterPack",
+      "hasChildren": false,
+      "childCount": 0
+    },
+    {
+      "path": "game.StarterPlayer",
+      "name": "StarterPlayer",
+      "className": "StarterPlayer",
+      "hasChildren": true,
+      "childCount": 2
+    },
+    {
+      "path": "game.Players",
+      "name": "Players",
+      "className": "Players",
+      "hasChildren": true,
+      "childCount": 2
+    }
+  ]
+}
