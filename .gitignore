@@ -1,5 +1,6 @@
 # Roblox place & binary backups
 *.rbxl
+*.rbxl.lock
 *.rbxlx
 *.rbxm
 backup_*
