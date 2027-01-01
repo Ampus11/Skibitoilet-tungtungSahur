@@ -84,7 +84,7 @@
 
 ## Revisi Nama Kos: KOS PUTRA MELATI -> KOS SKIBIDAV (1 Jan 2027, memori Studio belum disimpan)
 
-- **Permintaan user:** "ganti nama kosnya jadi kos skibidav". (Permintaan sebelumnya - NPC aktivitas di luar kamar + saling ngobrol antar NPC - **belum dikerjakan**; baru sebatas inspeksi.)
+- **Permintaan user:** "ganti nama kosnya jadi kos skibidav". (Permintaan sebelumnya - NPC aktivitas di luar kamar + saling ngobrol antar NPC - dikerjakan pada revisi "NPC World" di bawah.)
 - **Instance MCP aktif:** `instance:r8q-s0j` (place 87340930045435 "Testing", peer edit); `instance:hb4-vhm` sudah tidak terhubung. Semua perubahan hanya di memori Studio - **user perlu Ctrl+S**.
 - **Teks diganti (16 TextLabel; semua `TextScaled=true` sehingga panjang teks baru aman):**
   - `Workspace.KosanExterior.Papan.Papan_Parkir.Board.SignGui`: "KOS SKIBIDAV  -   PARKIR RAPIH  WOI".
@@ -98,4 +98,28 @@
 - **Config.Source:** `NPC_Satpam.Role` "Satpam Kos Putra Melati" -> "Satpam Kos Skibidav"; ditambah `Config.Game.KosName = "Kos Skibidav"`; `Config.Source` 31375 -> 31399 char. `KosanMpServer` (12.723) & `KosanMpClient` (36.686) tidak diubah (role dibaca dari Config).
 - **Verifikasi edit mode:** sisa teks "Melati"/"Kost Putra"/"Kos Putra" di seluruh TextLabel = **0**; sisa di script = **0**; workspace BaseParts 8322, unanchored **0**; `AINodes=107`, `N_Dapur_D` (24.00,3.60,1.50); `PosSatpam=507`, `ParkirRev=534`, `Parkir_Bin=5`, `DapurRev=233`; `Stairs_F1F2/F2F3` 195/195; `Model=10`; NPC 9; kamera `Custom` FOV 70.
 - **Verifikasi playtest (server + client-1):** Config termuat (`KosName=Kos Skibidav`, `NPC_Satpam.Role=Satpam Kos Skibidav`); nametag runtime `NPC_Satpam.Head.NPCNameTag.RoleLabel = "Satpam Kos Skibidav"` dan `ActivityLabel` tetap jalan ("Lagi: ngawasi halaman"); 0 entri log `KosanMp`/`error`; screenshot papan parkir menampilkan "AREA PARKIR KENDARAAN / KOS SKIBIDAV - PARKIR RAPIH WOI".
-- **Sisa:** Revisi **BathRev masih belum dibangun ulang**; revisi "NPC aktivitas di luar kamar + ngobrol antar NPC" belum dikerjakan; menunggu "lanjut".
+- **Sisa:** Revisi **BathRev masih belum dibangun ulang**; menunggu "lanjut".
+
+## Revisi NPC World: Aktivitas Luar Kamar + Ngobrol Antar NPC (1 Jan 2027, memori Studio belum disimpan)
+
+- **Permintaan user:** "buat npcnya aktivitas diluar kamar dan bisa saling ngobrol antar npc" (lanjutan setelah rename Kos Skibidav).
+- **Instance:** `instance:r8q-s0j` (place 87340930045435). Semua perubahan ada di memori Studio - **user perlu Ctrl+S**.
+- **Config (`ReplicatedStorage.KosanShared.Config.Source`, 953 baris / 39.340 char, compile=true):** blok `Config.NPCWorld` (marker `-- Revisi NPC 5`): 15 `Spots` (selasar/meet/talk/cook/wash per lantai), 8 `Outings` untuk 8 penghuni (NPC_1A..NPC_3B), 3 `Pairs` (1A-1C, 2B-2C, 3A-3B) dengan daftar kalimat obrolan.
+- **Server (`ServerScriptService.KosanMpServer`, 792 baris, compile=true):** direktur `NPC WORLD (Revisi NPC 5)`:
+  - Publish data rumah (`KosanShared.NpcHomeData.<NPC>` = `RootCF` + `CFrameValue` per part, dibuat runtime) agar client tahu pose duduk asli setelah root dipindah server.
+  - Fase per NPC: `home -> rise (0.35 s) -> toSpot (jalan ikut path) -> atSpot (yaw spot) -> toHome -> finishHome`; siklus 84 s, kecepatan 9.5, tick 0.05 s; aturan rigid `part.CFrame = rootCF * localRest[part]`, semua part tetap `Anchored=true`.
+  - Atribut runtime pada model: `WorldActive`, `WorldLabel`, `WorldKind`, `Standing`, `Walking`, `TalkPartner`, `TalkLine`, `TalkLineSeq`; dialog pemain (`Chatting`) mem-pause aktivitas dunia.
+  - Pintu otomatis: `updateNpcDoor` buka `applyDoorState` saat NPC dalam 4.6 stud dari hinge, tutup saat >5.2 stud; animasi berhenti saat `Chatting`.
+  - `updatePairs`: pasangan berdiri di spot `atSpot`, saling `TalkPartner`, ganti kalimat tiap 3.2 s (setelah habis berhenti sampai pasangan bubar).
+- **Client (`StarterPlayer.StarterPlayerScripts.KosanMpClient`, 1560 baris, compile=true):** refactor rig root-local + pose berdiri/jalan:
+  - `registerRig` membaca `NpcHomeData` (root & localRest asli) lalu menghitung pose `stand` (kaki R15/R6 diluruskan, lengan menggantung, koreksi tinggi Raka) dan `LegRig` per sendi; `applyArm` kini root-local; `scanRigs`/`applyRig` memakai `rootCF` live dari server (smooth rate 16, snap bila >8 stud).
+  - `updateRigAI`: blend `standBlend`/`walkBlend`, ayunan kaki & lengan saat jalan (`walkPhase` 8.6 rad/s), pose aktivitas berdiri (`talk/listen/cook/wash` + pose lama), kepala menoleh ke partner/pemain, emote server tetap jalan, label nametag memakai `WorldLabel` saat di luar kamar.
+  - Gelembung obrolan client-side `Head.NPCSpeechBubble` (BillboardGui 300x78, `Bubble.SpeechLabel`) tampil saat `TalkLine` terisi, sembunyi saat kosong (tidak ikut ter-render di `capture_screenshot`).
+- **Verifikasi playtest (server + client-1):**
+  - Config runtime memuat `NPCWorld` (15 spot); NPC keluar kamar sesuai jadwal (contoh teramati: 1A/1C ngobrol di dapur, 2B/2C di selasar lt.2, 3A/3B di selasar lt.3, 1B/2A/3A berjalan di selasar); atribut `Standing/Walking/WorldActive/WorldLabel/WorldKind` terisi benar.
+  - Pintu otomatis terverifikasi: `Door_Kamar1A, 3A, 2A, 2C, 2B, Room3B, 1B` sempat `IsOpen=true` lalu tertutup lagi (`false` semua di akhir); 0 error.
+  - Dialog pemain tetap jalan: prompt NPC saat di luar kamar membuka dialog (`Chatting=true`, `ChatUserId` terisi, emote `wave` seq=1), `advance/close` menutup sesi.
+  - Pair chat: `NPC_1A`/`NPC_1C` saling `TalkPartner`, `TalkLine` bergiliran, `NPCSpeechBubble.Enabled=true` dengan teks kalimat di speaker; screenshot memperlihatkan dua NPC berdiri berhadapan di dapur dengan postur benar (tidak ada bagian mengambang).
+  - Log runtime `KosanMp`/`error` = kosong.
+- **Verifikasi edit mode (regresi):** workspace BaseParts **8322**, unanchored **0**, stray Lua/Sound/VehicleSeat **0**; `AINodes` **107**; `N_Dapur_D` (24.00,3.60,1.50); `PosSatpam` **507**, `ParkirRev` **534**, `Parkir_Bin` **5**, `DapurRev` **233**, `Stairs_F1F2/F2F3` **195/195**, `Model` **10**; NPC **9** (`NPC_2D` tidak ada); `AssetCatalog` 64 anak/1016 part, `CreatorAssets` 34/577; `KosanRemotes` = `DialogueAction`,`DialogueSync`; 8 `Door_*` `IsOpen=false`; `NpcHomeData` tidak tersisa di edit mode; kamera `Custom` FOV 70.
+- **Sisa:** Revisi **BathRev (8 folder `KamarX_BathRev`) masih belum dibangun ulang**; menunggu "lanjut".
