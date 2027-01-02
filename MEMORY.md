@@ -320,3 +320,11 @@
 - **Regresi edit mode:** Workspace BasePart 12759 (12061 + 698), unanchored 0; `ParkirRev` 519/5; `F1-75`, 2 `F1 Kit`, `Workspace.Model` utuh; stray Lua/Sound/VehicleSeat 0; NPC tag 9 / prompt 9; plat nomor 59; ServerStorage hanya AssetCatalog, CreatorAssets; kamera Custom FOV 70.
 - **Screenshot edit mode:** pagar selatan dari Jalan Kampung (medali hijau + pusat kuningan, ritme bar rapat), gerbang + pilar, pagar timur dari dalam kos, pier sudut dengan lantern, dan sudut timur-utara.
 - **Sisa / utang:** rebuild `KamarX_BathRev` (8 folder, 656 part) masih tertunda; error sound F1-75 tidak disentuh. **Wajib Ctrl+S.** Menunggu "lanjut".
+
+### Koreksi Emblem Gerbang (follow-up foto user "ini blm bener")
+
+- **Temuan:** dari foto user, emblem daun gerbang kanan (`KosanExterior.Gerbang.Gerbang_DaunKanan.EmblemPlate`) tampak kosong tanpa "3B" saat dilihat dari Jalan Kampung, sedangkan daun kiri menampilkan "3B" di depan bar. Penyebab: daun kanan dirotasi 180° pada Y dan `SignGui` memakai `Face=Back`, sehingga teks menghadap ke dalam kos; daun kiri juga tidak punya teks di sisi dalam, dan plat lebih tipis dari rentang bar.
+- **Perbaikan (di `Workspace.KosanExterior.Gerbang`):**
+  - Kedua `EmblemPlate` diubah dari 0.90 x 0.60 x 0.08 menjadi **0.90 x 0.60 x 0.16** dan dipusatkan di bidang bar masing-masing (kiri Z 54.50, kanan Z 54.64) sehingga kedua sisinya menonjol 0.025 di depan bar.
+  - Tiap plat kini punya 2 `SurfaceGui` identik: `SignGui` untuk sisi luar (kiri `Back`/+Z, kanan `Front`/+Z) dan `SignGuiDalam` untuk sisi dalam (kiri `Front`/-Z, kanan `Back`/-Z); isi tetap TextLabel "3B" (GothamBlack, kuningan 0.627/0.518/0.282, TextScaled).
+- **Verifikasi:** screenshot dari luar (depan & sudut), dari dalam kos, dan miring - kedua emblem kini simetris, "3B" terbaca normal (tidak mirror) dari luar maupun dalam, tampil di depan bar. `Gerbang` tetap 116 BasePart; Workspace 12759 part, unanchored 0; stray Lua/Sound/VehicleSeat 0; ServerStorage hanya AssetCatalog, CreatorAssets; 0 script/sound tersentuh; kamera Custom FOV 70.
